@@ -6,8 +6,11 @@ pub fn Test_Probe_invokeFn0(callback: UnknownType) -> UnknownType {
     callback.unwrap_func1()(Value::Unit)
 }
 
-pub fn Test_Probe_invokeFn1(callback: UnknownType, a: i64) -> UnknownType {
-    callback.unwrap_func1()(mk_int(a))
+pub fn Test_Probe_invokeFn1(
+    callback: purust_core::Func1<i64, UnknownType>,
+    a: i64,
+) -> UnknownType {
+    callback(a)
 }
 
 pub fn Test_Probe_invokeFn2(callback: UnknownType, a: i64, b: i64) -> UnknownType {
