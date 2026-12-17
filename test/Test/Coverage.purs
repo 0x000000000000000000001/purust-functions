@@ -1,4 +1,4 @@
-module Test.GoCoverage where
+module Test.Coverage where
 
 import Prelude
 

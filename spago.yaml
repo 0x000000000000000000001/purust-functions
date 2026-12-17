@@ -25,5 +25,3 @@ workspace:
       path: "../purust-assert"
     console:
       path: "../purust-console"
-    safe-coerce:
-      path: "../purust-safe-coerce"

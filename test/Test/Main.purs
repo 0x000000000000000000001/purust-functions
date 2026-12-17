@@ -6,12 +6,12 @@ import Data.Function.Uncurried (mkFn0, runFn0, mkFn1, runFn1, mkFn2, runFn2, mkF
 import Effect (Effect)
 import Effect.Console (log)
 import Test.Assert (assertEqual)
-import Test.GoCoverage as GoCoverage
+import Test.Coverage as Coverage
 import Test.Probe (opaque, invokeFn0, invokeFn1, invokeFn2, invokeFn3, invokeFn4, invokeFn5, invokeFn6, invokeFn7, invokeFn8, invokeFn9, invokeFn10)
 
 main :: Effect Unit
 main = do
-  GoCoverage.main
+  Coverage.main
   let prefix = opaque "capture:"
   let
     intrinsic0 = opaque (mkFn0 (\_ -> prefix))

@@ -16,18 +16,16 @@ spago install functions
 
 ### Rust tests
 
-Run `bin/test -c` to rebuild the sibling `purust` compiler, clear this package's
-caches and compile fresh TAST and Rust before running the tests. `bin/test`
-skips the compiler rebuild. Both builds use the compiler's local Spago
-dependency; the package selects the sibling TAST-enabled PureScript fork,
-with `PURS=/path/to/purs` available as an override.
+Run `./bin/test` to compile and run the Rust test suite with `purust` (pass `-c`
+to refresh `.spago` dependencies first). Set `PURUST_BIN=/path/to/purust` to
+override the compiler path.
 
-`Test.GoCoverage` keeps all 11 tests from `gopurs-functions`, with their
-original bodies and assertions. The additional tests cover `Fn0` through
-`Fn10`: captured values, argument order, repeated calls, direct invocation
-from Rust, and first-class `mkFn`/`runFn` adapters passed through an opaque
-FFI boundary. They also check callbacks returning records and functions.
-This exercises both the optimizer's intrinsics and the Rust FFI fallback.
+`Test.Coverage` checks `Fn0` through `Fn10` basic arities. The additional tests
+cover `Fn0` through `Fn10`: captured values, argument order, repeated calls,
+direct invocation from Rust, and first-class `mkFn`/`runFn` adapters passed
+through an opaque FFI boundary. They also check callbacks returning records and
+functions. This exercises both the optimizer's intrinsics and the Rust FFI
+fallback.
 
 ### API
 
